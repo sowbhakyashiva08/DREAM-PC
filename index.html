@@ -1,153 +1,778 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dream PC Studio</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131b;color:#f4f5fa;font-family:Arial,sans-serif;padding:20px}
-main{max-width:850px;margin:auto}
-h1{font-size:30px;color:#b9a5ff}
-h2{font-size:19px;color:#d5caff;margin-top:0}
-p{color:#aeb4c5}
-section{background:#1b2030;border:1px solid #30384c;border-radius:15px;padding:18px;margin:18px 0}
-label{display:inline-flex;align-items:center;gap:7px;background:#272e40;padding:10px 12px;border-radius:9px;margin:5px;font-size:14px}
-input[type=checkbox],input[type=radio]{accent-color:#a78bfa}
-input[type=text],textarea,select{width:100%;padding:12px;margin:8px 0;background:#101522;color:white;border:1px solid #454d63;border-radius:8px}
-button{background:#a78bfa;color:#171323;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;margin:6px;cursor:pointer}
-#result{white-space:pre-wrap;background:#101522;padding:15px;border-radius:10px;overflow-wrap:anywhere}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0b0d12;
+  color:#f4f4f5;
+}
+header{
+  text-align:center;
+  padding:35px 15px;
+  background:linear-gradient(135deg,#171c2b,#101018);
+}
+header h1{font-size:30px;margin:0 0 10px}
+header p{color:#aaa;margin:0}
+.container{max-width:950px;margin:auto;padding:18px}
+.section{
+  background:#171a23;
+  border:1px solid #292d3a;
+  border-radius:14px;
+  padding:20px;
+  margin:18px 0;
+}
+.section h2{font-size:19px;margin-top:0;color:#a9baff}
+label{
+  display:block;
+  margin:15px 0 7px;
+  color:#ddd;
+  font-size:14px;
+}
+select,input,textarea{
+  width:100%;
+  padding:13px;
+  background:#0e1119;
+  color:white;
+  border:1px solid #343a4b;
+  border-radius:8px;
+  font-size:14px;
+}
+textarea{min-height:80px}
+button{
+  border:0;
+  border-radius:9px;
+  padding:14px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.submit{
+  width:100%;
+  background:#8ea6ff;
+  color:#101322;
+  margin:20px 0;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.actions button{flex:1}
+.pdf{background:#dce3ff;color:#12172a}
+.share{background:#292f40;color:white}
+.preview{
+  display:none;
+  background:#111522;
+  border:1px solid #3a4260;
+  border-radius:16px;
+  padding:20px;
+  margin-top:25px;
+}
+.preview h2{text-align:center}
+.setup{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px 5px;
+  background:radial-gradient(circle,#252d49,#10131c 70%);
+  border-radius:14px;
+}
+.monitor{
+  width:75%;
+  max-width:340px;
+  height:150px;
+  border:9px solid #252a35;
+  border-bottom:15px solid #252a35;
+  border-radius:8px;
+  background:linear-gradient(135deg,#171b38,#393e70,#111827);
+  box-shadow:0 0 18px var(--glow);
+  position:relative;
+}
+.monitor:after{
+  content:"DREAM PC";
+  position:absolute;
+  top:45%;
+  width:100%;
+  text-align:center;
+  letter-spacing:5px;
+  font-size:16px;
+  color:white;
+}
+.stand{
+  height:35px;width:10px;background:#444;
+}
+.base{
+  height:7px;width:75px;background:#444;border-radius:5px;
+}
+.desk{
+  width:90%;height:10px;background:#55483c;
+  border-radius:5px;margin-top:8px;
+}
+.cabinet{
+  display:flex;
+  align-items:center;
+  justify-content:space-evenly;
+  width:165px;
+  height:210px;
+  margin-top:20px;
+  border:7px solid var(--case);
+  border-radius:12px;
+  background:linear-gradient(135deg,#262a34,#10131a);
+  box-shadow:0 0 20px var(--glow);
+}
+.fan{
+  width:48px;height:48px;border-radius:50%;
+  border:5px solid var(--glow);
+  box-shadow:0 0 13px var(--glow);
+  margin:7px 0;
+  background:radial-gradient(circle,#555 0 25%,#171a25 27%);
+}
+.fans{display:flex;flex-direction:column}
+.gpu{
+  width:65px;height:25px;
+  background:#363c4a;border-radius:5px;
+  border:2px solid #7b849d;
+}
+.keyboard{
+  width:175px;height:17px;
+  margin-top:14px;
+  border-radius:4px;
+  background:repeating-linear-gradient(90deg,#9aa8ff 0 9px,#242a40 9px 12px);
+  box-shadow:0 0 10px var(--glow);
+}
+.preview-note{text-align:center;color:#aaa;font-size:12px}
+.summary{
+  background:#0d1018;
+  border-radius:10px;
+  padding:16px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.summary strong{color:#a9baff}
+.small{color:#999;font-size:12px}
+@media(max-width:500px){
+  header h1{font-size:24px}
+  .section{padding:15px}
+}
+@media print{
+  body{background:white;color:black}
+  header,.section,.actions,.submit,.small{display:none!important}
+  .preview{display:block!important;background:white;color:black;border:0}
+  .setup{background:#e9e9ef}
+  .summary{background:#f2f2f2;color:black}
+  .summary strong{color:#222}
+  .preview-note{color:#444}
+}
 </style>
 </head>
+
 <body>
-<main>
+
+<header>
 <h1> DREAM PC STUDIO </h1>
-<p>Design your ultimate gaming, game development and creator workstation.</p>
+<p>Build your dream. Design your ultimate machine.</p>
+</header>
 
-<section>
-<h2>01. Build Identity</h2>
-<input id="buildname" type="text" placeholder="Give your PC a name">
-</section>
+<div class="container">
 
-<section><h2>02. Main Purpose</h2>
-<div id="purpose"></div></section>
+<form id="pcForm">
 
-<section><h2>03. Game Engines & Development</h2>
-<div id="engine"></div></section>
+<div class="section">
+<h2>01 — Your Requirements</h2>
 
-<section><h2>04. Processor (CPU)</h2>
-<div id="cpu"></div></section>
+<label>Primary purpose</label>
+<select name="Purpose" required>
+<option value="">Select purpose</option>
+<option>High-end gaming</option>
+<option>Unreal Engine 5 development</option>
+<option>Unity development</option>
+<option>3D modelling and rendering</option>
+<option>4K / 8K video editing</option>
+<option>YouTube and streaming</option>
+<option>AI and machine learning</option>
+<option>Programming and multitasking</option>
+<option>All-purpose workstation</option>
+</select>
 
-<section><h2>05. Graphics Card (GPU)</h2>
-<div id="gpu"></div></section>
+<label>Games and applications you use</label>
+<input name="Applications" placeholder="e.g. Cyberpunk, Blender, Unreal Engine">
 
-<section><h2>06. RAM</h2>
-<div id="ram"></div></section>
+<label>Performance priority</label>
+<select name="Priority">
+<option>Maximum performance</option>
+<option>Best performance and value</option>
+<option>Quiet and cool operation</option>
+<option>Balanced performance and aesthetics</option>
+</select>
+</div>
 
-<section><h2>07. Storage</h2>
-<div id="storage"></div></section>
+<div class="section">
+<h2>02 — Processor (CPU)</h2>
 
-<section><h2>08. Motherboard</h2>
-<div id="board"></div></section>
+<label>Processor brand</label>
+<select name="CPU Brand">
+<option>Intel</option><option>AMD</option>
+</select>
 
-<section><h2>09. Cooling Performance</h2>
-<div id="cooling"></div></section>
+<label>Processor selection</label>
+<select name="CPU">
+<option>Intel Core Ultra 5</option>
+<option>Intel Core Ultra 7</option>
+<option>Intel Core Ultra 9</option>
+<option>Intel Core i5</option>
+<option>Intel Core i7</option>
+<option>Intel Core i9</option>
+<option>AMD Ryzen 5</option>
+<option>AMD Ryzen 7</option>
+<option>AMD Ryzen 9</option>
+<option>AMD Ryzen Threadripper</option>
+</select>
 
-<section><h2>10. Cabinet Design</h2>
-<div id="cabinet"></div></section>
+<label>CPU performance preference</label>
+<select name="CPU Preference">
+<option>Gaming-focused</option>
+<option>Multicore workstation performance</option>
+<option>Balanced gaming and productivity</option>
+</select>
+</div>
 
-<section><h2>11. Cabinet Colour</h2>
-<div id="colour"></div></section>
+<div class="section">
+<h2>03 — Graphics Card (GPU)</h2>
 
-<section><h2>12. RGB & Lighting</h2>
-<div id="rgb"></div></section>
+<label>GPU brand</label>
+<select name="GPU Brand">
+<option>NVIDIA</option><option>AMD Radeon</option><option>Professional workstation GPU</option>
+</select>
 
-<section><h2>13. Power Supply</h2>
-<div id="psu"></div></section>
+<label>Graphics card</label>
+<select name="GPU">
+<option>NVIDIA RTX 5060</option>
+<option>NVIDIA RTX 5060 Ti</option>
+<option>NVIDIA RTX 5070</option>
+<option>NVIDIA RTX 5070 Ti</option>
+<option>NVIDIA RTX 5080</option>
+<option>NVIDIA RTX 5090</option>
+<option>NVIDIA RTX 4080 / 4090</option>
+<option>AMD Radeon RX 9060 XT</option>
+<option>AMD Radeon RX 9070</option>
+<option>AMD Radeon RX 9070 XT</option>
+<option>AMD Radeon RX 7900 XTX</option>
+<option>NVIDIA RTX Professional Series</option>
+</select>
 
-<section><h2>14. Monitor</h2>
-<div id="monitor"></div></section>
+<label>VRAM preference</label>
+<select name="VRAM">
+<option>8 GB</option><option>12 GB</option>
+<option>16 GB</option><option>24 GB</option>
+<option>32 GB or more</option>
+</select>
 
-<section><h2>15. Keyboard</h2>
-<div id="keyboard"></div></section>
+<label>GPU priority</label>
+<select name="GPU Priority">
+<option>Ray tracing and visual quality</option>
+<option>Maximum gaming FPS</option>
+<option>AI and rendering performance</option>
+<option>Unreal Engine and 3D development</option>
+</select>
+</div>
 
-<section><h2>16. Mouse</h2>
-<div id="mouse"></div></section>
+<div class="section">
+<h2>04 — Memory (RAM)</h2>
 
-<section><h2>17. Audio & Streaming</h2>
-<div id="audio"></div></section>
+<label>RAM capacity</label>
+<select name="RAM">
+<option>16 GB</option><option>32 GB</option>
+<option>64 GB</option><option>96 GB</option>
+<option>128 GB</option><option>192 GB or more</option>
+</select>
 
-<section><h2>18. Accessories</h2>
-<div id="accessories"></div></section>
+<label>RAM generation</label>
+<select name="RAM Type">
+<option>DDR5</option><option>DDR4</option>
+</select>
 
-<section><h2>19. Desk & Overall Setup</h2>
-<div id="desk"></div></section>
+<label>RAM appearance</label>
+<select name="RAM Look">
+<option>Black RGB</option><option>White RGB</option>
+<option>Black non-RGB</option><option>White non-RGB</option>
+</select>
+</div>
 
-<section><h2>20. Operating System & Connectivity</h2>
-<div id="os"></div></section>
+<div class="section">
+<h2>05 — Storage</h2>
 
-<section><h2>21. Performance Priorities</h2>
-<div id="priority"></div></section>
+<label>Main SSD</label>
+<select name="SSD">
+<option>500 GB NVMe</option>
+<option>1 TB NVMe Gen 4</option>
+<option>2 TB NVMe Gen 4</option>
+<option>2 TB NVMe Gen 5</option>
+<option>4 TB NVMe</option>
+<option>8 TB NVMe</option>
+</select>
 
-<section><h2>22. Future Upgrade Plans</h2>
-<div id="upgrade"></div></section>
+<label>Additional storage</label>
+<select name="Extra Storage">
+<option>None</option><option>1 TB SSD</option>
+<option>2 TB SSD</option><option>4 TB SSD</option>
+<option>4 TB HDD</option><option>8 TB HDD</option>
+</select>
 
-<section><h2>23. Additional Requirements</h2>
-<textarea id="notes" rows="5" placeholder="Anything else you want in your dream PC?"></textarea>
-</section>
+<label>Storage expansion preference</label>
+<select name="Storage Expansion">
+<option>Multiple M.2 slots</option>
+<option>Multiple SSD and HDD bays</option>
+<option>Maximum future expansion</option>
+</select>
+</div>
 
-<section>
-<h2>Your Dream PC Summary</h2>
-<button onclick="generate()">Generate My Build Summary</button>
-<button onclick="downloadSummary()">Download Summary</button>
-<div id="result">Your selections will appear here.</div>
-</section>
-</main>
+<div class="section">
+<h2>06 — Motherboard</h2>
+
+<label>Preferred motherboard brand</label>
+<select name="Motherboard Brand">
+<option>ASUS ROG</option><option>ASUS TUF</option>
+<option>MSI</option><option>Gigabyte AORUS</option>
+<option>ASRock</option><option>No preference</option>
+</select>
+
+<label>Motherboard features</label>
+<select name="Motherboard Features">
+<option>Wi-Fi and Bluetooth</option>
+<option>Wi-Fi 7 and Bluetooth</option>
+<option>PCIe 5.0 and multiple M.2 slots</option>
+<option>USB-C and Thunderbolt support</option>
+<option>Maximum connectivity and expansion</option>
+</select>
+
+<label>Motherboard colour</label>
+<select name="Motherboard Colour">
+<option>Black</option><option>White</option>
+<option>Silver</option>
+</select>
+</div>
+
+<div class="section">
+<h2>07 — Cooling System</h2>
+
+<label>Cooling type</label>
+<select name="Cooling">
+<option>Premium air cooling</option>
+<option>240 mm liquid cooling</option>
+<option>280 mm liquid cooling</option>
+<option>360 mm liquid cooling</option>
+<option>420 mm liquid cooling</option>
+<option>Custom liquid cooling loop</option>
+</select>
+
+<label>Cooling brand</label>
+<select name="Cooling Brand">
+<option>No preference</option><option>NZXT</option>
+<option>Corsair</option><option>DeepCool</option>
+<option>Arctic</option><option>Lian Li</option>
+<option>Cooler Master</option>
+</select>
+
+<label>Cooling priority</label>
+<select name="Cooling Priority">
+<option>Lowest possible temperatures</option>
+<option>Quiet operation</option>
+<option>Performance and aesthetics</option>
+</select>
+</div>
+
+<div class="section">
+<h2>08 — Cabinet and Overall Look</h2>
+
+<label>Cabinet style</label>
+<select name="Cabinet Style">
+<option>Panoramic glass showcase</option>
+<option>Dual chamber cabinet</option>
+<option>Minimalist premium cabinet</option>
+<option>Mesh airflow cabinet</option>
+<option>Compact cabinet</option>
+<option>Full tower showcase</option>
+</select>
+
+<label>Cabinet colour</label>
+<select name="Cabinet Colour" id="caseColour">
+<option value="#252a35">Black</option>
+<option value="#e5e5e5">White</option>
+<option value="#777b83">Silver</option>
+<option value="#55483c">Wood and black</option>
+</select>
+
+<label>Cabinet size</label>
+<select name="Cabinet Size">
+<option>Mini ITX</option><option>Micro ATX</option>
+<option>Mid Tower</option><option>Full Tower</option>
+</select>
+
+<label>Side panel</label>
+<select name="Side Panel">
+<option>Full tempered glass</option>
+<option>Panoramic glass</option>
+<option>Mesh panel</option>
+</select>
+</div>
+
+<div class="section">
+<h2>09 — RGB and Lighting</h2>
+
+<label>RGB preference</label>
+<select name="RGB" id="rgb">
+<option value="#68a9ff">Ice Blue</option>
+<option value="#a46aff">Purple</option>
+<option value="#ff4d9d">Pink</option>
+<option value="#46e5a1">Green</option>
+<option value="#ff8b40">Orange</option>
+<option value="#ffffff">White</option>
+<option value="#ff3535">Red</option>
+<option value="#62ffff">Cyan</option>
+<option value="#a9a9a9">No RGB / Neutral</option>
+</select>
+
+<label>Lighting style</label>
+<select name="Lighting Style">
+<option>Subtle premium lighting</option>
+<option>Full RGB gaming setup</option>
+<option>Single-colour lighting</option>
+<option>Rainbow lighting</option>
+<option>No lighting</option>
+</select>
+
+<label>Additional visual features</label>
+<select name="Visual Features">
+<option>RGB fans</option>
+<option>LCD screen inside cabinet</option>
+<option>Vertical GPU mount</option>
+<option>Custom cable extensions</option>
+<option>Clean minimal cable management</option>
+</select>
+</div>
+
+<div class="section">
+<h2>10 — Power Supply</h2>
+
+<label>Power supply wattage</label>
+<select name="PSU">
+<option>650 W</option><option>750 W</option>
+<option>850 W</option><option>1000 W</option>
+<option>1200 W</option><option>1500 W</option>
+</select>
+
+<label>Efficiency rating</label>
+<select name="PSU Rating">
+<option>80+ Gold</option><option>80+ Platinum</option>
+<option>80+ Titanium</option>
+</select>
+
+<label>Power supply type</label>
+<select name="PSU Type">
+<option>Fully modular</option><option>Semi modular</option>
+</select>
+</div>
+
+<div class="section">
+<h2>11 — Monitor</h2>
+
+<label>Monitor size</label>
+<select name="Monitor Size">
+<option>24 inch</option><option>27 inch</option>
+<option>32 inch</option><option>34 inch Ultrawide</option>
+<option>38 inch Ultrawide</option><option>40 inch or larger</option>
+</select>
+
+<label>Resolution</label>
+<select name="Resolution">
+<option>Full HD 1080p</option>
+<option>QHD 1440p</option>
+<option>4K UHD</option>
+<option>5K</option><option>8K</option>
+</select>
+
+<label>Refresh rate</label>
+<select name="Refresh Rate">
+<option>60 Hz</option><option>120 Hz</option>
+<option>144 Hz</option><option>165 Hz</option>
+<option>180 Hz</option><option>240 Hz</option>
+<option>360 Hz</option><option>480 Hz</option>
+</select>
+
+<label>Display panel</label>
+<select name="Panel">
+<option>IPS</option><option>VA</option>
+<option>OLED</option><option>QD-OLED</option>
+<option>Mini LED</option>
+</select>
+
+<label>Monitor shape</label>
+<select name="Monitor Shape">
+<option>Flat</option><option>Curved</option>
+</select>
+
+<label>Number of monitors</label>
+<select name="Monitor Count">
+<option>Single monitor</option>
+<option>Dual monitors</option>
+<option>Triple monitors</option>
+</select>
+</div>
+
+<div class="section">
+<h2>12 — Keyboard and Mouse</h2>
+
+<label>Keyboard type</label>
+<select name="Keyboard">
+<option>Mechanical keyboard</option>
+<option>Wireless mechanical keyboard</option>
+<option>Compact 60% keyboard</option>
+<option>75% keyboard</option>
+<option>Full-size keyboard</option>
+</select>
+
+<label>Keyboard switches</label>
+<select name="Keyboard Switch">
+<option>Red linear</option><option>Blue clicky</option>
+<option>Brown tactile</option><option>Silent switches</option>
+</select>
+
+<label>Keyboard appearance</label>
+<select name="Keyboard Look">
+<option>Black RGB</option><option>White RGB</option>
+<option>Minimal black</option><option>Minimal white</option>
+</select>
+
+<label>Mouse</label>
+<select name="Mouse">
+<option>Wireless gaming mouse</option>
+<option>Wired gaming mouse</option>
+<option>Lightweight esports mouse</option>
+<option>Ergonomic productivity mouse</option>
+</select>
+</div>
+
+<div class="section">
+<h2>13 — Audio and Streaming</h2>
+
+<label>Audio setup</label>
+<select name="Audio">
+<option>Gaming headset</option><option>Studio headphones</option>
+<option>Desktop speakers</option><option>Soundbar</option>
+<option>Headphones and speakers</option>
+</select>
+
+<label>Microphone</label>
+<select name="Microphone">
+<option>Not required</option><option>USB microphone</option>
+<option>XLR microphone</option><option>Streaming microphone</option>
+</select>
+
+<label>Additional equipment</label>
+<select name="Streaming Equipment">
+<option>None</option><option>Webcam</option>
+<option>Capture card</option><option>Stream Deck</option>
+<option>Webcam and capture card</option>
+</select>
+</div>
+
+<div class="section">
+<h2>14 — Game Engine and Software</h2>
+
+<label>Game engine</label>
+<select name="Game Engine">
+<option>Unreal Engine 5</option>
+<option>Unity</option>
+<option>Unreal Engine and Unity</option>
+<option>Godot</option>
+<option>CryEngine</option>
+<option>O3DE</option>
+<option>GameMaker</option>
+<option>RPG Maker</option>
+<option>Multiple engines</option>
+</select>
+
+<label>Unreal Engine features</label>
+<select name="UE Features">
+<option>Nanite and Lumen</option>
+<option>World Partition and large environments</option>
+<option>MetaHuman and cinematic rendering</option>
+<option>VR development</option>
+<option>All advanced features</option>
+<option>Not applicable</option>
+</select>
+
+<label>Unity requirements</label>
+<select name="Unity Features">
+<option>HDRP</option><option>URP</option>
+<option>Shader compilation</option>
+<option>VR and AR development</option>
+<option>All Unity workloads</option>
+<option>Not applicable</option>
+</select>
+
+<label>Other software</label>
+<input name="Software" placeholder="e.g. Blender, Maya, DaVinci Resolve">
+</div>
+
+<div class="section">
+<h2>15 — Desk and Setup Aesthetics</h2>
+
+<label>Desk style</label>
+<select name="Desk">
+<option>Minimalist desk</option>
+<option>Premium wooden desk</option>
+<option>Black gaming desk</option>
+<option>White gaming desk</option>
+<option>L-shaped desk</option>
+<option>Standing desk</option>
+</select>
+
+<label>Overall setup theme</label>
+<select name="Theme">
+<option>Black premium minimal</option>
+<option>White luxury setup</option>
+<option>Cyberpunk gaming</option>
+<option>RGB gaming studio</option>
+<option>Professional workstation</option>
+<option>Wood and modern aesthetic</option>
+</select>
+
+<label>Accessories</label>
+<select name="Accessories">
+<option>Basic setup</option>
+<option>Monitor arm and desk mat</option>
+<option>UPS and surge protection</option>
+<option>Controller and headset stand</option>
+<option>Complete gaming accessories</option>
+</select>
+
+<label>Operating system</label>
+<select name="OS">
+<option>Windows 11 Home</option>
+<option>Windows 11 Pro</option>
+<option>Linux</option>
+<option>Windows and Linux dual boot</option>
+</select>
+
+<label>Anything else you want?</label>
+<textarea name="Additional Notes" placeholder="Mention any special requirements, favourite brands or dream features..."></textarea>
+</div>
+
+<button class="submit" type="submit">✨ SUBMIT MY DREAM PC</button>
+</form>
+
+<div class="preview" id="result">
+<h2>YOUR DREAM PC BUILD</h2>
+<p class="preview-note">Illustrative concept preview based on your selected colours and setup.</p>
+
+<div class="setup" id="setup">
+<div class="monitor"></div>
+<div class="stand"></div>
+<div class="base"></div>
+<div class="cabinet" id="cabinet">
+<div class="fans">
+<div class="fan"></div>
+<div class="fan"></div>
+<div class="fan"></div>
+</div>
+<div class="gpu"></div>
+</div>
+<div class="keyboard"></div>
+<div class="desk"></div>
+</div>
+
+<h2>COMPLETE COMPONENT SUMMARY</h2>
+<div class="summary" id="summary"></div>
+
+<div class="actions">
+<button class="pdf" onclick="savePDF()">SAVE AS PDF</button>
+<button class="share" onclick="shareBuild()">SHARE MY BUILD</button>
+</div>
+</div>
+
+<p class="small" style="text-align:center">
+Dream PC Studio | Your imagination. Your ultimate PC.
+</p>
+</div>
 
 <script>
-const data={
-purpose:["AAA Gaming","Competitive Gaming","Unreal Engine 5","Unity Development","3D Modelling","Blender","Maya","Animation","4K Video Editing","8K Video Editing","YouTube Creation","Live Streaming","AI / Machine Learning","Programming","Multitasking"],
-engine:["Unreal Engine 5","Unity","Godot","CryEngine","O3DE","GameMaker","RPG Maker","Nanite","Lumen","MetaHuman","World Partition","Shader Development","VR / AR Development","Open World Games","Multiplayer Games"],
-cpu:["Intel Core i5","Intel Core i7","Intel Core i9","Intel Core Ultra 7","Intel Core Ultra 9","AMD Ryzen 5","AMD Ryzen 7","AMD Ryzen 9","AMD Threadripper","Maximum gaming performance","High core count","Best rendering performance","Low temperature","Power efficiency"],
-gpu:["NVIDIA RTX 5060","RTX 5060 Ti","RTX 5070","RTX 5070 Ti","RTX 5080","RTX 5090","RTX 4080","RTX 4090","AMD RX 9070","RX 9070 XT","RX 7900 XTX","Professional RTX GPU","Maximum VRAM","Ray Tracing","AI Rendering","4K Gaming","8K Gaming"],
-ram:["16GB","32GB","64GB","96GB","128GB","192GB","DDR5","Black RAM","White RAM","RGB RAM"],
-storage:["500GB NVMe SSD","1TB NVMe SSD","2TB NVMe SSD","4TB NVMe SSD","8TB SSD","PCIe Gen 4","PCIe Gen 5","Additional HDD","Additional SSD","Expandable storage"],
-board:["ASUS ROG","ASUS TUF","MSI","Gigabyte AORUS","ASRock","Wi-Fi 7","Bluetooth","DDR5 Support","PCIe 5.0","Multiple M.2 slots","USB-C","Thunderbolt","Future CPU upgrade support"],
-cooling:["Premium Air Cooling","Dual Tower Air Cooler","240mm AIO","280mm AIO","360mm AIO","420mm AIO","Custom Water Cooling","Lowest Possible Temperatures","Silent Operation","Maximum Airflow","Balanced Cooling","Long Gaming Sessions"],
-cabinet:["Panoramic Glass","Dual Chamber","Mesh Airflow","Minimalist","Showcase Build","Wood Accent","Full Tower","Mid Tower","Mini Tower","Open Frame","Lian Li Style","Hyte Style"],
-colour:["Matte Black","Pure White","Black & White","Silver","Gunmetal","Grey","Dark Titanium","Wood Accent"],
-rgb:["No RGB","Subtle RGB","Full ARGB","Custom RGB","Purple Lighting","Blue Lighting","White Lighting","Cyan Lighting","Pink Lighting","Rainbow Lighting","LCD Display","Vertical GPU","Sleeved Cables"],
-psu:["650W","750W","850W","1000W","1200W","1500W","80+ Gold","80+ Platinum","80+ Titanium","Fully Modular","White PSU","Black PSU"],
-monitor:["24 inch","27 inch","32 inch","34 inch Ultrawide","38 inch","40 inch+","1080p","1440p QHD","4K","5K","8K","144Hz","165Hz","240Hz","360Hz","480Hz","OLED","QD-OLED","Mini LED","IPS","Curved"],
-keyboard:["Mechanical","Optical","Wireless Mechanical","Full Size","TKL","75%","65%","60%","Red Switch","Brown Switch","Blue Switch","Silent Switch","Hot Swappable","RGB","White","Black","Cream"],
-mouse:["Wireless Gaming Mouse","Wired Gaming Mouse","Lightweight Mouse","Ergonomic Mouse","High DPI","Programmable Buttons","RGB Mouse","Black","White"],
-audio:["Gaming Headset","Premium Headphones","Studio Speakers","Soundbar","Condenser Microphone","Dynamic Microphone","Audio Interface","Webcam","Capture Card","Stream Deck","Microphone Arm"],
-accessories:["Gaming Controller","Racing Wheel","Joystick","Headphone Stand","Monitor Arm","Mouse Bungee","Large Desk Mat","UPS","External HDD","USB Hub","Card Reader"],
-desk:["Black Setup","White Setup","Black & White Setup","Wooden Desk","Standing Desk","L-Shaped Desk","Minimalist Luxury","Futuristic Gaming Room","Cyberpunk Theme","Professional Workstation","Hidden Cable Management","Ambient Lighting"],
-os:["Windows 11 Home","Windows 11 Pro","Linux","Dual Boot","Wi-Fi 6E","Wi-Fi 7","2.5Gb Ethernet","10Gb Ethernet","Bluetooth","Multiple USB-C Ports"],
-priority:["Maximum FPS","Best Graphics Quality","Fast Rendering","Fast Shader Compilation","Quietest Operation","Lowest Temperatures","Long-Term Reliability","Best Upgradeability","Balanced Performance"],
-upgrade:["3–4 Years","5–6 Years","7+ Years","Easy GPU Upgrade","Easy RAM Upgrade","Extra SSD Slots","Future CPU Upgrade"]
-};
-const single=["cpu","cooling","cabinet","colour","psu","desk","os"];
-for(const [id,items] of Object.entries(data)){
-const el=document.getElementById(id);
-el.innerHTML=items.map((v,i)=>`<label><input type="${single.includes(id)?"radio":"checkbox"}" name="${id}" value="${v}"> ${v}</label>`).join("");
+const form = document.getElementById("pcForm");
+const result = document.getElementById("result");
+
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+
+  if(!form.reportValidity()) return;
+
+  const data = new FormData(form);
+  let html = "";
+  let shareText = "MY DREAM PC BUILD\n\n";
+
+  for(const [key,value] of data.entries()){
+    html += "<div><strong>"+escapeHTML(key)+":</strong> "+escapeHTML(value)+"</div>";
+    shareText += key+": "+value+"\n";
+  }
+
+  document.getElementById("summary").innerHTML = html;
+
+  const glow = document.getElementById("rgb").value;
+  const cabinetColour = document.getElementById("caseColour").value;
+
+  document.documentElement.style.setProperty("--glow",glow);
+  document.documentElement.style.setProperty("--case",cabinetColour);
+
+  document.getElementById("cabinet").style.borderColor=cabinetColour;
+  document.getElementById("setup").style.setProperty("--glow",glow);
+
+  result.style.display="block";
+  result.scrollIntoView({behavior:"smooth"});
+
+  window.dreamPCShareText = shareText;
+});
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,function(c){
+    return {
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#039;"
+    }[c];
+  });
 }
-function generate(){
-let out="DREAM PC STUDIO — BUILD REQUIREMENTS\n\n";
-out+="Build name: "+(document.getElementById("buildname").value||"My Dream PC")+"\n\n";
-for(const [id,items] of Object.entries(data)){
-let selected=[...document.querySelectorAll(`#${id} input:checked`)].map(x=>x.value);
-out+=id.toUpperCase()+": "+(selected.join(", ")||"Not selected")+"\n\n";
+
+function savePDF(){
+  window.print();
 }
-out+="ADDITIONAL NOTES:\n"+document.getElementById("notes").value;
-document.getElementById("result").textContent=out;
-}
-function downloadSummary(){
-generate();
-let blob=new Blob([document.getElementById("result").textContent],{type:"text/plain"});
-let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Dream-PC-Requirements.txt";a.click();URL.revokeObjectURL(a.href);
+
+async function shareBuild(){
+  const text = window.dreamPCShareText || "My Dream PC Build";
+
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:"My Dream PC Build",
+        text:text
+      });
+    }catch(error){}
+  }else{
+    try{
+      await navigator.clipboard.writeText(text);
+      alert("Build summary copied. You can paste it into WhatsApp!");
+    }catch(error){
+      prompt("Copy your build summary:",text);
+    }
+  }
 }
 </script>
+
 </body>
 </html>
