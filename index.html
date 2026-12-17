@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream PC Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:#f4f5fa;font-family:Arial,sans-serif;padding:20px}
+main{max-width:850px;margin:auto}
+h1{font-size:30px;color:#b9a5ff}
+h2{font-size:19px;color:#d5caff;margin-top:0}
+p{color:#aeb4c5}
+section{background:#1b2030;border:1px solid #30384c;border-radius:15px;padding:18px;margin:18px 0}
+label{display:inline-flex;align-items:center;gap:7px;background:#272e40;padding:10px 12px;border-radius:9px;margin:5px;font-size:14px}
+input[type=checkbox],input[type=radio]{accent-color:#a78bfa}
+input[type=text],textarea,select{width:100%;padding:12px;margin:8px 0;background:#101522;color:white;border:1px solid #454d63;border-radius:8px}
+button{background:#a78bfa;color:#171323;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;margin:6px;cursor:pointer}
+#result{white-space:pre-wrap;background:#101522;padding:15px;border-radius:10px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1> DREAM PC STUDIO </h1>
+<p>Design your ultimate gaming, game development and creator workstation.</p>
+
+<section>
+<h2>01. Build Identity</h2>
+<input id="buildname" type="text" placeholder="Give your PC a name">
+</section>
+
+<section><h2>02. Main Purpose</h2>
+<div id="purpose"></div></section>
+
+<section><h2>03. Game Engines & Development</h2>
+<div id="engine"></div></section>
+
+<section><h2>04. Processor (CPU)</h2>
+<div id="cpu"></div></section>
+
+<section><h2>05. Graphics Card (GPU)</h2>
+<div id="gpu"></div></section>
+
+<section><h2>06. RAM</h2>
+<div id="ram"></div></section>
+
+<section><h2>07. Storage</h2>
+<div id="storage"></div></section>
+
+<section><h2>08. Motherboard</h2>
+<div id="board"></div></section>
+
+<section><h2>09. Cooling Performance</h2>
+<div id="cooling"></div></section>
+
+<section><h2>10. Cabinet Design</h2>
+<div id="cabinet"></div></section>
+
+<section><h2>11. Cabinet Colour</h2>
+<div id="colour"></div></section>
+
+<section><h2>12. RGB & Lighting</h2>
+<div id="rgb"></div></section>
+
+<section><h2>13. Power Supply</h2>
+<div id="psu"></div></section>
+
+<section><h2>14. Monitor</h2>
+<div id="monitor"></div></section>
+
+<section><h2>15. Keyboard</h2>
+<div id="keyboard"></div></section>
+
+<section><h2>16. Mouse</h2>
+<div id="mouse"></div></section>
+
+<section><h2>17. Audio & Streaming</h2>
+<div id="audio"></div></section>
+
+<section><h2>18. Accessories</h2>
+<div id="accessories"></div></section>
+
+<section><h2>19. Desk & Overall Setup</h2>
+<div id="desk"></div></section>
+
+<section><h2>20. Operating System & Connectivity</h2>
+<div id="os"></div></section>
+
+<section><h2>21. Performance Priorities</h2>
+<div id="priority"></div></section>
+
+<section><h2>22. Future Upgrade Plans</h2>
+<div id="upgrade"></div></section>
+
+<section><h2>23. Additional Requirements</h2>
+<textarea id="notes" rows="5" placeholder="Anything else you want in your dream PC?"></textarea>
+</section>
+
+<section>
+<h2>Your Dream PC Summary</h2>
+<button onclick="generate()">Generate My Build Summary</button>
+<button onclick="downloadSummary()">Download Summary</button>
+<div id="result">Your selections will appear here.</div>
+</section>
+</main>
+
+<script>
+const data={
+purpose:["AAA Gaming","Competitive Gaming","Unreal Engine 5","Unity Development","3D Modelling","Blender","Maya","Animation","4K Video Editing","8K Video Editing","YouTube Creation","Live Streaming","AI / Machine Learning","Programming","Multitasking"],
+engine:["Unreal Engine 5","Unity","Godot","CryEngine","O3DE","GameMaker","RPG Maker","Nanite","Lumen","MetaHuman","World Partition","Shader Development","VR / AR Development","Open World Games","Multiplayer Games"],
+cpu:["Intel Core i5","Intel Core i7","Intel Core i9","Intel Core Ultra 7","Intel Core Ultra 9","AMD Ryzen 5","AMD Ryzen 7","AMD Ryzen 9","AMD Threadripper","Maximum gaming performance","High core count","Best rendering performance","Low temperature","Power efficiency"],
+gpu:["NVIDIA RTX 5060","RTX 5060 Ti","RTX 5070","RTX 5070 Ti","RTX 5080","RTX 5090","RTX 4080","RTX 4090","AMD RX 9070","RX 9070 XT","RX 7900 XTX","Professional RTX GPU","Maximum VRAM","Ray Tracing","AI Rendering","4K Gaming","8K Gaming"],
+ram:["16GB","32GB","64GB","96GB","128GB","192GB","DDR5","Black RAM","White RAM","RGB RAM"],
+storage:["500GB NVMe SSD","1TB NVMe SSD","2TB NVMe SSD","4TB NVMe SSD","8TB SSD","PCIe Gen 4","PCIe Gen 5","Additional HDD","Additional SSD","Expandable storage"],
+board:["ASUS ROG","ASUS TUF","MSI","Gigabyte AORUS","ASRock","Wi-Fi 7","Bluetooth","DDR5 Support","PCIe 5.0","Multiple M.2 slots","USB-C","Thunderbolt","Future CPU upgrade support"],
+cooling:["Premium Air Cooling","Dual Tower Air Cooler","240mm AIO","280mm AIO","360mm AIO","420mm AIO","Custom Water Cooling","Lowest Possible Temperatures","Silent Operation","Maximum Airflow","Balanced Cooling","Long Gaming Sessions"],
+cabinet:["Panoramic Glass","Dual Chamber","Mesh Airflow","Minimalist","Showcase Build","Wood Accent","Full Tower","Mid Tower","Mini Tower","Open Frame","Lian Li Style","Hyte Style"],
+colour:["Matte Black","Pure White","Black & White","Silver","Gunmetal","Grey","Dark Titanium","Wood Accent"],
+rgb:["No RGB","Subtle RGB","Full ARGB","Custom RGB","Purple Lighting","Blue Lighting","White Lighting","Cyan Lighting","Pink Lighting","Rainbow Lighting","LCD Display","Vertical GPU","Sleeved Cables"],
+psu:["650W","750W","850W","1000W","1200W","1500W","80+ Gold","80+ Platinum","80+ Titanium","Fully Modular","White PSU","Black PSU"],
+monitor:["24 inch","27 inch","32 inch","34 inch Ultrawide","38 inch","40 inch+","1080p","1440p QHD","4K","5K","8K","144Hz","165Hz","240Hz","360Hz","480Hz","OLED","QD-OLED","Mini LED","IPS","Curved"],
+keyboard:["Mechanical","Optical","Wireless Mechanical","Full Size","TKL","75%","65%","60%","Red Switch","Brown Switch","Blue Switch","Silent Switch","Hot Swappable","RGB","White","Black","Cream"],
+mouse:["Wireless Gaming Mouse","Wired Gaming Mouse","Lightweight Mouse","Ergonomic Mouse","High DPI","Programmable Buttons","RGB Mouse","Black","White"],
+audio:["Gaming Headset","Premium Headphones","Studio Speakers","Soundbar","Condenser Microphone","Dynamic Microphone","Audio Interface","Webcam","Capture Card","Stream Deck","Microphone Arm"],
+accessories:["Gaming Controller","Racing Wheel","Joystick","Headphone Stand","Monitor Arm","Mouse Bungee","Large Desk Mat","UPS","External HDD","USB Hub","Card Reader"],
+desk:["Black Setup","White Setup","Black & White Setup","Wooden Desk","Standing Desk","L-Shaped Desk","Minimalist Luxury","Futuristic Gaming Room","Cyberpunk Theme","Professional Workstation","Hidden Cable Management","Ambient Lighting"],
+os:["Windows 11 Home","Windows 11 Pro","Linux","Dual Boot","Wi-Fi 6E","Wi-Fi 7","2.5Gb Ethernet","10Gb Ethernet","Bluetooth","Multiple USB-C Ports"],
+priority:["Maximum FPS","Best Graphics Quality","Fast Rendering","Fast Shader Compilation","Quietest Operation","Lowest Temperatures","Long-Term Reliability","Best Upgradeability","Balanced Performance"],
+upgrade:["3–4 Years","5–6 Years","7+ Years","Easy GPU Upgrade","Easy RAM Upgrade","Extra SSD Slots","Future CPU Upgrade"]
+};
+const single=["cpu","cooling","cabinet","colour","psu","desk","os"];
+for(const [id,items] of Object.entries(data)){
+const el=document.getElementById(id);
+el.innerHTML=items.map((v,i)=>`<label><input type="${single.includes(id)?"radio":"checkbox"}" name="${id}" value="${v}"> ${v}</label>`).join("");
+}
+function generate(){
+let out="DREAM PC STUDIO — BUILD REQUIREMENTS\n\n";
+out+="Build name: "+(document.getElementById("buildname").value||"My Dream PC")+"\n\n";
+for(const [id,items] of Object.entries(data)){
+let selected=[...document.querySelectorAll(`#${id} input:checked`)].map(x=>x.value);
+out+=id.toUpperCase()+": "+(selected.join(", ")||"Not selected")+"\n\n";
+}
+out+="ADDITIONAL NOTES:\n"+document.getElementById("notes").value;
+document.getElementById("result").textContent=out;
+}
+function downloadSummary(){
+generate();
+let blob=new Blob([document.getElementById("result").textContent],{type:"text/plain"});
+let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Dream-PC-Requirements.txt";a.click();URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
